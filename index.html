@@ -1,359 +1,644 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday! 🎉</title>
+  <title>Happy Birthday, Mim! 🎀</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Pacifico&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      font-family: 'Hind Siliguri', sans-serif;
-      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 45%, #fbc2eb 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, #ffe6ee 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, #ffd6e5 0%, transparent 50%),
+        linear-gradient(180deg, #fff7f9 0%, #fde8ef 100%);
       display: flex;
       justify-content: center;
       align-items: center;
+      padding: 16px;
+      color: #4a2338;
       overflow-x: hidden;
-      padding: 20px;
-      color: #4a235a;
+      position: relative;
     }
 
-    #confetti-canvas {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(236, 130, 165, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(236, 130, 165, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bunting {
       position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
-      height: 100%;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
       pointer-events: none;
-      z-index: 10;
+      z-index: 2;
     }
+    .bunting span {
+      width: 0;
+      height: 0;
+      border-left: 22px solid transparent;
+      border-right: 22px solid transparent;
+      border-top: 34px solid #f7b2c4;
+      opacity: 0.72;
+    }
+    .bunting span:nth-child(even) { border-top-color: #fbd5c5; }
 
-    .balloon {
+    .clouds {
       position: fixed;
-      bottom: -120px;
-      width: 48px;
-      height: 60px;
-      border-radius: 50%;
-      opacity: 0.85;
-      animation: floatUp linear infinite;
-      z-index: 1;
-    }
-    .balloon::after {
-      content: "";
-      position: absolute;
       bottom: -18px;
-      left: 50%;
-      width: 2px;
-      height: 20px;
-      background: rgba(255, 255, 255, 0.7);
-      transform: translateX(-50%);
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-55vh) rotate(6deg); }
-      100% { transform: translateY(-120vh) rotate(-6deg); }
+      left: -5%;
+      width: 110%;
+      height: 86px;
+      background:
+        radial-gradient(circle at 12% 70%, #fff0f5 48px, transparent 49px),
+        radial-gradient(circle at 28% 75%, #ffe6ef 56px, transparent 57px),
+        radial-gradient(circle at 48% 72%, #fff0f5 60px, transparent 61px),
+        radial-gradient(circle at 68% 75%, #ffe6ef 54px, transparent 55px),
+        radial-gradient(circle at 88% 70%, #fff0f5 52px, transparent 53px);
+      pointer-events: none;
+      z-index: 2;
     }
 
-    .intro-card, .wish-card {
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 395px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(196, 98, 138, 0.18);
+      border: 1.5px solid #fff;
       position: relative;
-      z-index: 5;
-      width: 100%;
-      max-width: 440px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      border-radius: 26px;
-      padding: 32px 24px;
+      z-index: 10;
       text-align: center;
-      box-shadow: 0 20px 45px rgba(120, 40, 140, 0.22);
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      animation: popIn 0.7s ease;
     }
 
-    @keyframes popIn {
-      0% { transform: scale(0.8); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+    .screen { display: none; animation: pop 0.35s ease; }
+    .screen.active { display: block; }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .gift-btn {
-      font-size: 72px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      animation: bounce 1.4s infinite;
-      transition: transform 0.2s;
-      margin: 15px 0;
+    .script-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 38px;
+      color: #d6336c;
+      line-height: 1.15;
     }
-    .gift-btn:hover {
-      transform: scale(1.15);
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
+    .sub {
+      font-size: 13.5px;
+      color: #8b5d73;
+      margin-top: 6px;
     }
 
-    .tap-text {
-      font-size: 16px;
-      font-weight: 600;
-      color: #8e44ad;
-      margin-top: 8px;
-    }
-
-    .countdown-pill {
-      display: inline-block;
-      background: #fff0f6;
-      color: #c2185b;
-      border: 1px dashed #f48fb1;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 12px;
-    }
-
-    .wish-card {
-      display: none;
-    }
-
-    .badge {
-      display: inline-block;
-      background: linear-gradient(90deg, #ff5e8e, #ff9966);
-      color: #fff;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-    }
-
-    .headline {
-      font-family: 'Pacifico', cursive;
-      font-size: 30px;
-      color: #d81b60;
-      margin-bottom: 4px;
-    }
-
-    .person-name {
-      font-size: 28px;
-      font-weight: 700;
-      color: #6a1b9a;
-      margin-bottom: 18px;
-    }
-
-    .photo-frame {
-      width: 100%;
-      max-width: 340px;
-      aspect-ratio: 3 / 4;
-      margin: 0 auto 18px;
+    .lock-badge {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 12px;
       border-radius: 22px;
-      padding: 6px;
-      background: linear-gradient(135deg, #ff4081, #ffb74d, #ba68c8);
-      box-shadow: 0 10px 25px rgba(216, 27, 96, 0.28);
-      animation: glow 2.5s ease-in-out infinite alternate;
+      background: #ffe3ec;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      box-shadow: 0 8px 18px rgba(214, 51, 108, 0.12);
     }
-    @keyframes glow {
-      from { box-shadow: 0 8px 20px rgba(216, 27, 96, 0.25); }
-      to { box-shadow: 0 12px 32px rgba(186, 104, 200, 0.5); }
+    .hearts {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 20px;
+      font-size: 22px;
+    }
+    .heart-slot {
+      color: #f3b6c8;
+      transition: transform 0.15s, color 0.15s;
+    }
+    .heart-slot.active {
+      color: #ff3b7f;
+      transform: scale(1.22);
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 270px;
+      margin: 0 auto;
+    }
+    .key {
+      height: 62px;
+      border-radius: 999px;
+      border: 1px solid #fae1ea;
+      background: #fff;
+      font-size: 22px;
+      font-weight: 600;
+      color: #d6336c;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(214, 51, 108, 0.08);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .key:active { transform: scale(0.92); background: #ffe8f0; }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff4d8d, #e0316e);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(224, 49, 110, 0.28);
+      margin-top: 18px;
+    }
+    .pill-btn.ghost {
+      background: #ffe6ef;
+      color: #c92a65;
+      box-shadow: none;
     }
 
-    .photo-frame img {
+    .sticker-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #fff0f5;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      font-size: 54px;
+      border: 3px solid #ffd1e1;
+    }
+
+    .deck {
+      position: relative;
+      height: 350px;
+      margin: 16px 0 12px;
+    }
+    .polaroid {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      border-radius: 22px;
+      padding: 12px 12px 48px;
+      box-shadow: 0 16px 32px rgba(130, 50, 90, 0.16);
+      border: 1px solid #fce7f0;
+      touch-action: pan-y;
+      cursor: grab;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .polaroid img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 18px;
-      border: 4px solid #fff;
-      background: #f3e5f5;
-    }
-
-    .message-box {
-      background: #fff5f8;
       border-radius: 16px;
-      padding: 16px;
-      font-size: 15.5px;
+      pointer-events: none;
+    }
+    .polaroid .cap {
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px;
+      color: #a62c5c;
+      margin-top: 8px;
+    }
+
+    .letter-box {
+      background: #fff8fa;
+      border: 1.5px dashed #f5b5ca;
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: left;
+      margin-top: 12px;
+    }
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #b06c8d;
+      margin-bottom: 10px;
+    }
+    .letter-text {
+      font-size: 14.5px;
       line-height: 1.75;
-      color: #4a235a;
-      margin-bottom: 18px;
-      border: 1px dashed #f48fb1;
+      color: #562c43;
+      min-height: 170px;
+    }
+    .letter-sign {
+      margin-top: 14px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 26px;
+      color: #d6336c;
+      text-align: center;
     }
 
-    .action-btn {
-      background: linear-gradient(90deg, #e91e63, #9c27b0);
-      color: #fff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
+    .puzzle-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px dashed #f497b6;
+      margin: 14px 0 10px;
+      background: #ffeef4;
+    }
+    .preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .grid-3x3 {
+      display: none;
+      width: 100%;
+      height: 100%;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 3px;
+      padding: 3px;
+    }
+    .tile {
+      background-size: 300% 300%;
+      border-radius: 10px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(233, 30, 99, 0.3);
-      transition: transform 0.2s, box-shadow 0.2s;
+      border: 2px solid transparent;
     }
-    .action-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 22px rgba(233, 30, 99, 0.4);
+    .tile.selected { border-color: #d6336c; transform: scale(0.95); }
+    .status-pill {
+      display: inline-block;
+      background: #ffe6ef;
+      color: #c92a65;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    .footer-note {
-      margin-top: 16px;
-      font-size: 13px;
-      color: #7b1fa2;
-      opacity: 0.85;
+    .avatar-ring {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ff75a8;
+      margin: 0 auto 14px;
+      display: block;
+      box-shadow: 0 12px 24px rgba(214, 51, 108, 0.22);
     }
+    .tag {
+      display: inline-block;
+      background: #ffe3ec;
+      color: #d6336c;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .nav-row .pill-btn { flex: 1; margin-top: 0; padding: 12px 14px; }
   </style>
 </head>
 <body>
-
-  <canvas id="confetti-canvas"></canvas>
-
-  <div class="intro-card" id="introCard">
-    <h2 style="color:#d81b60; margin-bottom:6px;">তোমার জন্য একটা সারপ্রাইজ!</h2>
-    <p style="font-size:14px; color:#6a1b9a;">নিচের গিফট বক্সে ট্যাপ করে খোলো</p>
-    <button class="gift-btn" id="giftBtn" onclick="openSurprise()" aria-label="Open Gift">🎁</button>
-    <div class="tap-text" id="tapText">Tap to Open ✨</div>
-    <div class="countdown-pill" id="timeLeftPill"></div>
+  <div class="bunting">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
+  <canvas id="confetti"></canvas>
 
-  <div class="wish-card" id="wishCard">
-    <span class="badge">🎂 শুভ জন্মদিন!</span>
-    <h1 class="headline">Happy Birthday!</h1>
+  <main class="card">
+    <!-- Expired -->
+    <section class="screen" id="expiredScreen">
+      <div class="sticker-circle">🎂</div>
+      <h2 class="script-title">Time's Up!</h2>
+      <p class="sub">This 30-day birthday surprise for Mim has ended. Best wishes always! 💖</p>
+    </section>
 
-    <div class="person-name">MIM🐣 </div>
+    <!-- 1. 6-Digit Heart PIN Lock -->
+    <section class="screen active" id="lockScreen">
+      <div class="lock-badge">🔒</div>
+      <h1 class="script-title">Unlock Mim's Surprise</h1>
+      <p class="sub">Enter the secret code to begin</p>
+      <div class="hearts" id="hearts">
+        <span class="heart-slot">♥</span><span class="heart-slot">♥</span><span class="heart-slot">♥</span>
+        <span class="heart-slot">♥</span><span class="heart-slot">♥</span><span class="heart-slot">♥</span>
+      </div>
+      <div class="keypad" id="keypad"></div>
+      <p class="sub" style="margin-top:14px; font-size:12px;">Default PIN: <b>123456</b></p>
+    </section>
 
-    <div class="photo-frame">
-      <img src="photo.jpg" alt="Birthday Photo" />
-    </div>
+    <!-- 2. Gift Gate -->
+    <section class="screen" id="giftScreen">
+      <div class="sticker-circle">🎁</div>
+      <h2 class="script-title" style="font-size:32px;">Something special for Mim...</h2>
+      <p class="sub">Tap the button to open it ✨</p>
+      <button class="pill-btn" onclick="goTo('greetingScreen')">Open It!</button>
+    </section>
 
-    <div class="message-box">
-      শুভ জন্মদিন! তোমার জীবনের প্রতিটি দিন আনন্দ, ভালোবাসা, আর সুন্দর স্মৃতিতে ভরে উঠুক।
-      সব সময় হাসিখুশি থেকো আর তোমার সব স্বপ্ন সত্যি হোক—এই দোয়া রইল! ✨🎉
-    </div>
+    <!-- 3. Happy Birthday Greeting -->
+    <section class="screen" id="greetingScreen">
+      <div class="sticker-circle">🎂</div>
+      <h2 class="script-title">Happy Birthday, Mim 🎀</h2>
+      <p class="sub">Our sweet little sister who always brings smiles &amp; fun 🌸</p>
+      <button class="pill-btn" onclick="goTo('memoriesScreen')">Let's explore →</button>
+    </section>
 
-    <button class="action-btn" onclick="launchConfetti()">আবার কনফেটি ওড়াও 🎊</button>
+    <!-- 4. Swipeable Sweet Memories -->
+    <section class="screen" id="memoriesScreen">
+      <h2 class="script-title" style="font-size:34px;">Mim's Memories</h2>
+      <p class="sub">Swipe the photo to see next ✨</p>
+      <div class="deck" id="deck"></div>
+      <button class="pill-btn" onclick="goTo('mailIntroScreen')">Read Note for Mim →</button>
+    </section>
 
-    <div class="footer-note">ভালোবাসাসহ — তোমার প্রিয়জন ❤️</div>
-  </div>
+    <!-- 5. Mail Gate -->
+    <section class="screen" id="mailIntroScreen">
+      <div class="sticker-circle">💌</div>
+      <h2 class="script-title" style="font-size:34px;">Note for Mim! 🎀</h2>
+      <p class="sub">Tap to read your birthday wish</p>
+      <button class="pill-btn" onclick="goTo('letterScreen')">Open Note</button>
+    </section>
+
+    <!-- 6. 2-Page Letter -->
+    <section class="screen" id="letterScreen">
+      <div class="letter-box">
+        <div class="letter-top">
+          <span id="pageLabel">Page 1 of 2</span>
+          <span style="font-family:'Dancing Script',cursive; font-size:20px; color:#d6336c;">For Little Sis Mim</span>
+        </div>
+        <div class="letter-text" id="letterBody"></div>
+        <div class="letter-sign" id="letterSign" style="display:none;">Stay happy &amp; blessed, Mim.<br><span style="font-size:17px;">From your friend &amp; sibling</span></div>
+      </div>
+      <div class="nav-row">
+        <button class="pill-btn ghost" id="prevPageBtn" onclick="prevLetterPage()">← Back</button>
+        <button class="pill-btn" id="nextPageBtn" onclick="nextLetterPage()">Read More &gt;</button>
+      </div>
+    </section>
+
+    <!-- 7. 3x3 Puzzle with 2s Memorize -->
+    <section class="screen" id="puzzleScreen">
+      <h2 class="script-title" style="font-size:34px;">Fix Mim's Picture 🧩</h2>
+      <p class="sub" id="puzzleHint">Memorize the Image! Shuffling in 2s...</p>
+      <div class="puzzle-wrap">
+        <img class="preview-img" id="previewImg" src="photo.jpg" alt="Mim Birthday Cake" />
+        <div class="grid-3x3" id="puzzleGrid"></div>
+      </div>
+      <div class="status-pill" id="puzzleStatus">Swaps: 0</div>
+      <div class="nav-row">
+        <button class="pill-btn ghost" onclick="startPuzzleFlow()">Shuffle</button>
+        <button class="pill-btn" onclick="goTo('finalScreen')">Continue →</button>
+      </div>
+    </section>
+
+    <!-- 8. Final Card -->
+    <section class="screen" id="finalScreen">
+      <img class="avatar-ring" src="photo.jpg" alt="Mim Birthday Memory" />
+      <div class="tag">ONCE AGAIN,</div>
+      <h2 class="script-title">Happy Birthday, Mim</h2>
+      <p class="sub">
+        Happy Birthday to our favorite little sister, Mim! May all your dreams come true and keep shining bright. 💕
+      </p>
+      <button class="pill-btn" onclick="reliveAll()">↻ Relive it</button>
+    </section>
+  </main>
+
+  <div class="clouds"></div>
 
   <script>
-    // আজ ২৯ ডিসেম্বর ২০২৬ থেকে ৩০ দিন (২৮ জানুয়ারি ২০২৭ রাত ১১:৫৯:৫৯) পর্যন্ত ২৪ ঘণ্টা খোলা থাকবে
+    const SECRET_PIN = '123456';
     const expireDate = new Date('2027-01-28T23:59:59');
-    let isOpen = true;
 
-    function checkWindow() {
-      const now = new Date();
-      const intro = document.getElementById('introCard');
-      const wish = document.getElementById('wishCard');
-      const pill = document.getElementById('timeLeftPill');
+    const memories = [
+      { img: 'photo.jpg', cap: 'Little Sis Mim' },
+      { img: 'photo.jpg', cap: 'Sweetest Friend' },
+      { img: 'photo.jpg', cap: 'Always Smiling' }
+    ];
 
-      if (now > expireDate) {
-        intro.style.display = 'block';
-        wish.style.display = 'none';
-        intro.innerHTML = `
-          <h2 style="color:#d81b60; margin-bottom:8px;">এই বার্থডে সারপ্রাইজের মেয়াদ শেষ 🎉</h2>
-          <p style="font-size:14px; color:#6a1b9a; line-height:1.6;">
-            ৩০ দিনের বিশেষ এই পেজটি শেষ হয়েছে। সবসময় অনেক ভালোবাসা ও শুভকামনা! 💖
-          </p>
-        `;
-        isOpen = false;
-        return;
-      }
+    const letterPages = [
+      `Happy Birthday, Mim! Having a friend like a little sister makes every day a little brighter.<br><br>
+       You bring so much laughter, warmth, and energy wherever you go.<br><br>
+       No matter how busy life gets, you will always have our support and good wishes.`,
+      `May this year bring you success, peace, good health, and endless fun.<br><br>
+       Keep smiling, Mim—you are truly special! 🎂✨`
+    ];
 
-      isOpen = true;
-      if (pill) {
-        const diffMs = Math.max(0, expireDate - now);
-        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
-        pill.textContent = `খোলা থাকবে আর: ${days} দিন ${hours} ঘণ্টা ${minutes} মিনিট`;
-      }
+    let pin = '';
+    let pageIdx = 0;
+    let puzzleTimer = null;
+    let swaps = 0;
+    let selected = null;
+    let order = [0,1,2,3,4,5,6,7,8];
+
+    function goTo(id) {
+      clearTimeout(puzzleTimer);
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === 'giftScreen' || id === 'greetingScreen' || id === 'finalScreen') burstConfetti();
+      if (id === 'memoriesScreen') renderDeck();
+      if (id === 'letterScreen') { pageIdx = 0; renderLetter(); }
+      if (id === 'puzzleScreen') startPuzzleFlow();
     }
 
-    const balloonColors = ['#ff5e8e', '#ffb74d', '#ba68c8', '#4dd0e1', '#fff176', '#f06292'];
-    for (let i = 0; i < 12; i++) {
-      const b = document.createElement('div');
-      b.className = 'balloon';
-      b.style.left = Math.random() * 100 + 'vw';
-      b.style.background = balloonColors[i % balloonColors.length];
-      b.style.animationDuration = (7 + Math.random() * 6) + 's';
-      b.style.animationDelay = (Math.random() * 5) + 's';
-      document.body.appendChild(b);
-    }
-
-    const canvas = document.getElementById('confetti-canvas');
-    const ctx = canvas.getContext('2d');
-    let confettiPieces = [];
-    let animId = null;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function launchConfetti() {
-      confettiPieces = [];
-      const colors = ['#ff4081', '#ffeb3b', '#00e5ff', '#7c4dff', '#ff9100', '#69f0ae'];
-      for (let i = 0; i < 140; i++) {
-        confettiPieces.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * -canvas.height * 0.5,
-          w: 6 + Math.random() * 6,
-          h: 8 + Math.random() * 8,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          speedY: 2.5 + Math.random() * 4,
-          speedX: (Math.random() - 0.5) * 3,
-          rotation: Math.random() * 360,
-          rotSpeed: (Math.random() - 0.5) * 10
-        });
-      }
-      if (!animId) updateConfetti();
-    }
-
-    function updateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      confettiPieces.forEach((p, idx) => {
-        p.y += p.speedY;
-        p.x += p.speedX;
-        p.rotation += p.rotSpeed;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-
-        if (p.y > canvas.height + 20) {
-          confettiPieces.splice(idx, 1);
-        }
+    function buildKeypad() {
+      const kp = document.getElementById('keypad');
+      kp.innerHTML = '';
+      ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k => {
+        const btn = document.createElement('button');
+        btn.className = 'key';
+        btn.textContent = k;
+        if (!k) btn.style.visibility = 'hidden';
+        else btn.onclick = () => onKey(k);
+        kp.appendChild(btn);
       });
+    }
 
-      if (confettiPieces.length > 0) {
-        animId = requestAnimationFrame(updateConfetti);
-      } else {
-        animId = null;
+    function onKey(k) {
+      if (k === '⌫') pin = pin.slice(0, -1);
+      else if (pin.length < 6) pin += k;
+      updateHearts();
+      if (pin.length === 6) {
+        if (pin === SECRET_PIN) {
+          burstConfetti();
+          setTimeout(() => goTo('giftScreen'), 250);
+        } else {
+          pin = '';
+          updateHearts();
+          alert('Wrong code! Try 123456.');
+        }
       }
     }
 
-    function openSurprise() {
-      checkWindow();
-      if (!isOpen) return;
-      document.getElementById('introCard').style.display = 'none';
-      document.getElementById('wishCard').style.display = 'block';
-      launchConfetti();
+    function updateHearts() {
+      document.querySelectorAll('#hearts .heart-slot').forEach((h, i) => {
+        h.classList.toggle('active', i < pin.length);
+      });
+    }
+
+    function renderDeck() {
+      const deck = document.getElementById('deck');
+      deck.innerHTML = '';
+      memories.forEach((m, i) => {
+        const el = document.createElement('div');
+        el.className = 'polaroid';
+        el.style.zIndex = i + 1;
+        el.style.transform = `rotate(${(i - 1) * 2.5}deg)`;
+        el.innerHTML = `<img src="${m.img}" alt="${m.cap}" /><div class="cap">${m.cap}</div>`;
+        let startX = 0;
+        el.addEventListener('pointerdown', e => { startX = e.clientX; el.setPointerCapture(e.pointerId); });
+        el.addEventListener('pointermove', e => {
+          if (!startX) return;
+          const dx = e.clientX - startX;
+          el.style.transform = `translateX(${dx}px) rotate(${dx * 0.06}deg)`;
+        });
+        el.addEventListener('pointerup', e => {
+          if (!startX) return;
+          const dx = e.clientX - startX;
+          startX = 0;
+          if (Math.abs(dx) > 80) {
+            el.style.transform = `translateX(${dx > 0 ? 420 : -420}px) rotate(${dx > 0 ? 22 : -22}deg)`;
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 220);
+          } else {
+            el.style.transform = `rotate(${(i - 1) * 2.5}deg)`;
+          }
+        });
+        deck.appendChild(el);
+      });
+    }
+
+    function renderLetter() {
+      document.getElementById('pageLabel').textContent = `Page ${pageIdx + 1} of ${letterPages.length}`;
+      document.getElementById('letterBody').innerHTML = letterPages[pageIdx];
+      document.getElementById('letterSign').style.display = pageIdx === letterPages.length - 1 ? 'block' : 'none';
+      document.getElementById('prevPageBtn').style.visibility = pageIdx === 0 ? 'hidden' : 'visible';
+      document.getElementById('nextPageBtn').textContent = pageIdx === letterPages.length - 1 ? 'Continue →' : 'Read More >';
+    }
+    function prevLetterPage() { if (pageIdx > 0) { pageIdx--; renderLetter(); } }
+    function nextLetterPage() {
+      if (pageIdx < letterPages.length - 1) { pageIdx++; renderLetter(); }
+      else goTo('puzzleScreen');
+    }
+
+    function startPuzzleFlow() {
+      clearTimeout(puzzleTimer);
+      swaps = 0;
+      selected = null;
+      document.getElementById('previewImg').style.display = 'block';
+      document.getElementById('puzzleGrid').style.display = 'none';
+      document.getElementById('puzzleStatus').textContent = 'Swaps: 0';
+      document.getElementById('puzzleHint').textContent = 'Memorize the Image! Shuffling in 2s...';
+      puzzleTimer = setTimeout(() => {
+        order = [0,1,2,3,4,5,6,7,8].sort(() => Math.random() - 0.5);
+        document.getElementById('previewImg').style.display = 'none';
+        document.getElementById('puzzleGrid').style.display = 'grid';
+        document.getElementById('puzzleHint').textContent = 'Tap two pieces to swap them!';
+        renderPuzzle();
+      }, 2000);
+    }
+
+    function renderPuzzle() {
+      const grid = document.getElementById('puzzleGrid');
+      grid.innerHTML = '';
+      order.forEach((piece, slot) => {
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        const col = piece % 3;
+        const row = Math.floor(piece / 3);
+        tile.style.backgroundImage = `url('photo.jpg')`;
+        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+        tile.onclick = () => {
+          if (selected === null) {
+            selected = slot;
+            tile.classList.add('selected');
+          } else if (selected === slot) {
+            selected = null;
+            tile.classList.remove('selected');
+          } else {
+            [order[selected], order[slot]] = [order[slot], order[selected]];
+            selected = null;
+            swaps++;
+            document.getElementById('puzzleStatus').textContent = `Swaps: ${swaps}`;
+            renderPuzzle();
+            if (order.every((v, idx) => v === idx)) {
+              document.getElementById('puzzleStatus').textContent = '✓ Picture Fixed. 🎉';
+              burstConfetti();
+              puzzleTimer = setTimeout(() => goTo('finalScreen'), 900);
+            }
+          }
+        };
+        grid.appendChild(tile);
+      });
+    }
+
+    function reliveAll() {
+      pin = '';
+      updateHearts();
+      goTo('lockScreen');
+    }
+
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+    function burstConfetti() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      const colors = ['#ff4d8d', '#ffd166', '#ff85b3', '#cdb4db', '#72efdd'];
+      pieces = Array.from({ length: 95 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.35,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 8,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 3
+      }));
+      requestAnimationFrame(drawConfetti);
+    }
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.vy; p.x += p.vx;
+        ctx.fillStyle = p.c;
+        ctx.fillRect(p.x, p.y, p.w, p.h);
+      });
+      pieces = pieces.filter(p => p.y < canvas.height);
+      if (pieces.length) requestAnimationFrame(drawConfetti);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      checkWindow();
-      setInterval(checkWindow, 60000);
+      if (new Date() > expireDate) {
+        goTo('expiredScreen');
+        return;
+      }
+      buildKeypad();
     });
   </script>
 </body>
