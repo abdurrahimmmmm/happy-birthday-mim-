@@ -225,7 +225,7 @@
     <span class="badge">🎂 শুভ জন্মদিন!</span>
     <h1 class="headline">Happy Birthday!</h1>
 
-    <div class="person-name">MIM 💖</div>
+    <div class="person-name">MIM🐣 </div>
 
     <div class="photo-frame">
       <img src="photo.jpg" alt="Birthday Photo" />
@@ -242,28 +242,15 @@
   </div>
 
   <script>
-    const unlockDate = new Date('2026-12-29T00:00:00');
-    const expireDate = new Date(unlockDate.getTime() + 30 * 24 * 60 * 60 * 1000 - 1000);
-    let isOpen = false;
+    // আজ ২৯ ডিসেম্বর ২০২৬ থেকে ৩০ দিন (২৮ জানুয়ারি ২০২৭ রাত ১১:৫৯:৫৯) পর্যন্ত ২৪ ঘণ্টা খোলা থাকবে
+    const expireDate = new Date('2027-01-28T23:59:59');
+    let isOpen = true;
 
     function checkWindow() {
       const now = new Date();
       const intro = document.getElementById('introCard');
       const wish = document.getElementById('wishCard');
       const pill = document.getElementById('timeLeftPill');
-
-      if (now < unlockDate) {
-        intro.style.display = 'block';
-        wish.style.display = 'none';
-        intro.innerHTML = `
-          <h2 style="color:#d81b60; margin-bottom:8px;">এখনও সময় হয়নি ✨</h2>
-          <p style="font-size:14px; color:#6a1b9a; line-height:1.6;">
-            শীঘ্রই সারপ্রাইজটি খুলে যাবে!
-          </p>
-        `;
-        isOpen = false;
-        return;
-      }
 
       if (now > expireDate) {
         intro.style.display = 'block';
@@ -280,7 +267,7 @@
 
       isOpen = true;
       if (pill) {
-        const diffMs = expireDate - now;
+        const diffMs = Math.max(0, expireDate - now);
         const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
         const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
         const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
