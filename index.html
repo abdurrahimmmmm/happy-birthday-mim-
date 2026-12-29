@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Mim🐣! 🎀</title>
+  <title>Happy Birthday, Mim! 🎀</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
       background:
         radial-gradient(circle at 20% 10%, #ffeef4 0%, transparent 45%),
         radial-gradient(circle at 85% 20%, #fde2ec 0%, transparent 50%),
@@ -78,7 +78,7 @@
 
     .card {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-radius: 32px;
@@ -122,7 +122,6 @@
     }
     .sticker-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Countdown Boxes */
     .cd-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -148,7 +147,6 @@
       text-transform: uppercase;
     }
 
-    /* PIN Lock */
     .lock-badge {
       width: 68px; height: 68px;
       margin: 0 auto 12px;
@@ -196,11 +194,12 @@
 
     .letter-box {
       background: #fff8fa; border: 1.5px dashed #f5b5ca;
-      border-radius: 24px; padding: 20px 18px; text-align: left; margin-top: 12px;
+      border-radius: 24px; padding: 18px 16px; text-align: left; margin-top: 12px;
+      max-height: 330px; overflow-y: auto;
     }
     .letter-top { display: flex; justify-content: space-between; font-size: 12px; color: #b06c8d; margin-bottom: 10px; }
-    .letter-text { font-size: 14.5px; line-height: 1.75; color: #562c43; min-height: 170px; }
-    .letter-sign { margin-top: 14px; font-family: 'Dancing Script', cursive; font-size: 26px; color: #d6336c; text-align: center; }
+    .letter-text { font-size: 13.5px; line-height: 1.75; color: #562c43; white-space: pre-line; }
+    .letter-sign { margin-top: 14px; font-family: 'Dancing Script', cursive; font-size: 24px; color: #d6336c; text-align: center; }
 
     .puzzle-wrap {
       position: relative; width: 100%; aspect-ratio: 1 / 1;
@@ -237,7 +236,7 @@
   <canvas id="confetti"></canvas>
 
   <main class="card">
-    <!-- Countdown Gate (PIN hidden until 09-01-2027 00:00:00) -->
+    <!-- Countdown Gate -->
     <section class="screen active" id="countdownScreen">
       <div class="sticker-circle"><img src="seal.png" alt="Birthday Seal" /></div>
       <h1 class="script-title" style="font-size:34px;">Counting Down for Mim</h1>
@@ -302,7 +301,7 @@
       <button class="pill-btn" onclick="goTo('letterScreen')">Open Letter</button>
     </section>
 
-    <!-- 6. 2-Page Letter -->
+    <!-- 6. 2-Page Letter (with your caption merged) -->
     <section class="screen" id="letterScreen">
       <div class="letter-box">
         <div class="letter-top">
@@ -310,7 +309,7 @@
           <span style="font-family:'Dancing Script',cursive; font-size:20px; color:#d6336c;">For Little Sis Mim</span>
         </div>
         <div class="letter-text" id="letterBody"></div>
-        <div class="letter-sign" id="letterSign" style="display:none;">Happy Birthday, Mim.<br><span style="font-size:17px;">Always your friend &amp; bro/sis</span></div>
+        <div class="letter-sign" id="letterSign" style="display:none;">Happy Birthday, Mim.<br><span style="font-size:17px;">Valo thakos sara jibon dowa roilo ❤️❤️</span></div>
       </div>
       <div class="nav-row">
         <button class="pill-btn ghost" id="prevPageBtn" onclick="prevLetterPage()">← Back</button>
@@ -339,7 +338,7 @@
       <div class="tag">ONCE AGAIN,</div>
       <h2 class="script-title">Happy Birthday, Mim</h2>
       <p class="sub">
-        I hope this little surprise made you smile as much as you make everyone smile every single day. Best wishes, Mim! 💕
+        স্বপ্ন গুলো সত্যি হোক, সকল আশা পূরণ হোক। দু:খ গুলো দূরে যাক, সুখে জীবনটা ভরে যাক। ~শুভ জন্মদিন~ 💕
       </p>
       <button class="pill-btn" onclick="reliveAll()">↻ Relive it</button>
     </section>
@@ -358,11 +357,24 @@
     ];
 
     const letterPages = [
-      `Today is a lovely reminder of how lucky we are to have a friend like a little sister in our lives.<br><br>
-       You bring so much happiness, warmth, and laughter just by being yourself.<br><br>
-       No matter where life takes us, all those fun moments and streaks with you will always stay special.`,
-      `I hope your day is filled with love, laughter, happiness, and everything that makes you smile.<br><br>
-       Happy Birthday, Mim. You are truly special! ❤️`
+      `┓┏┓🎈
+┃┗┛ᴀᴘᴘʏ_🎂🎆🎉
+┃┏┓┃ 🄱🄸🅁🅃🄷🄳🄰🅈🎉🎆🎇
+┗┛┗┛
+𝐇𝐚𝐩𝐩𝐲 𝐛𝐢𝐫𝐭𝐡𝐝𝐚𝐲 𝐭𝐨 𝐲𝐨𝐮 🥰
+❤️❤️😍💝💝🍭🍭🍬🎂🎁🎊
+
+𝒃𝒊𝒓𝒕𝒉𝒅𝒂𝒚 𝒄𝒂𝒑𝒕𝒊𝒐𝒏 𝒊𝒔 𝒔𝒉𝒐𝒓𝒕 𝒃𝒖𝒕 𝒘𝒊𝒔𝒉𝒊𝒏𝒈 𝒚𝒐𝒖 𝒆𝒗𝒆𝒓𝒚𝒕𝒉𝒊𝒏𝒈 𝒕𝒉𝒂𝒕 𝒃𝒓𝒊𝒏𝒈𝒔 𝒉𝒂𝒑𝒑𝒊𝒏𝒆𝒔𝒔 𝒇𝒐𝒓 𝒚𝒐𝒖 𝒕𝒐𝒅𝒂𝒚 𝒂𝒏𝒅 𝒂𝒍𝒘𝒂𝒚𝒔, 𝒎𝒂𝒚 𝕪𝕠𝕦𝕣 𝒅𝒓𝒆𝒂𝒎𝒔 𝕔𝕠𝕞𝕖 𝒕𝒓𝒖𝒆❤ 𝒎𝒂𝒚 𝒕𝒉𝒆𝒔𝒆 𝒚𝒆𝒂𝒓 𝒃𝒆 𝒆𝒗𝒆𝒏 𝒘𝒐𝒏𝒅𝒆𝒓𝒇𝒖𝒍 𝒂𝒏𝒅 𝒃𝒍𝒆𝒔𝒔𝒆𝒅🤗 𝒎𝒂𝒏𝒚 𝒎𝒂𝒏𝒚 𝒉𝒂𝒑𝒑𝒚 𝒓𝒆𝒕𝒖𝒓𝒏𝒔 𝒐𝒇 𝒕𝒉𝒆 𝒅𝒂𝒚 𝒊𝒏 𝒚𝒐𝒖𝒓 𝒍𝒊𝒇𝒆. 𝑺𝒉𝒊𝒏𝒆 𝒚𝒐𝒖𝒓 𝒍𝒊𝒇𝒆 𝒉𝒂𝒗𝒆 𝒂 𝒃𝒍𝒂𝒔𝒕!❤ 𝑰 𝒘𝒊𝒔𝒉 𝒚𝒐𝒖 𝒂𝒍𝒍 𝒕𝒉𝒆 𝒃𝒆𝒔𝒕 𝒐𝒏 𝒕𝒉𝒊𝒔 𝒔𝒑𝒆𝒄𝒊𝒂𝒍 𝒅𝒂𝒚❤😚`,
+      `স্বপ্ন গুলো সত্যি হোক, সকল আশা পূরণ হোক।
+দু:খ গুলো দূরে যাক, সুখে জীবনটা ভরে যাক।
+জীবনটা হোক ধন্য, শুভ কামনা তোমার জন্য।
+~শুভ জন্মদিন~
+
+𝙷𝚊𝚙𝚙𝚢 𝚋𝚒𝚛𝚝𝚑𝚍𝚊𝚢 🥳
+𝚅𝚊𝚕𝚘 𝚋𝚊𝚜𝚊𝚛 𝚘𝚋𝚒𝚛𝚊𝚖..🖤🌸
+𝚅𝚊𝚕𝚘 𝚝𝚑𝚊𝚔es 𝚜𝚊𝚛𝚊 𝚓𝚒𝚋𝚘𝚗 𝚍𝚘𝚠𝚊 𝚛𝚘𝚒𝚕𝚘❤️❤️
+
+Today is a lovely reminder of how lucky we are to have a friend like a little sister in our lives. You bring so much happiness, warmth, and laughter just by being yourself.`
     ];
 
     let pin = '', pageIdx = 0, puzzleTimer = null, swaps = 0, selected = null;
@@ -476,7 +488,7 @@
 
     function renderLetter() {
       document.getElementById('pageLabel').textContent = `Page ${pageIdx + 1} of ${letterPages.length}`;
-      document.getElementById('letterBody').innerHTML = letterPages[pageIdx];
+      document.getElementById('letterBody').textContent = letterPages[pageIdx];
       document.getElementById('letterSign').style.display = pageIdx === letterPages.length - 1 ? 'block' : 'none';
       document.getElementById('prevPageBtn').style.visibility = pageIdx === 0 ? 'hidden' : 'visible';
       document.getElementById('nextPageBtn').textContent = pageIdx === letterPages.length - 1 ? 'Continue →' : 'Read More >';
