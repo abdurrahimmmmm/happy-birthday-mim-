@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Mim! 🎀</title>
+  <title>Birthday Surprise 🎀</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
@@ -25,6 +25,7 @@
       position: relative;
     }
 
+    /* Subtle grid paper background like the video */
     body::before {
       content: "";
       position: fixed;
@@ -37,6 +38,7 @@
       z-index: 0;
     }
 
+    /* Top pastel bunting flags */
     .bunting {
       position: fixed;
       top: 0;
@@ -57,6 +59,7 @@
     }
     .bunting span:nth-child(even) { border-top-color: #fbd5c5; }
 
+    /* Bottom soft cloud border */
     .clouds {
       position: fixed;
       bottom: -18px;
@@ -114,6 +117,7 @@
       margin-top: 6px;
     }
 
+    /* PIN Lock (6 hearts) */
     .lock-badge {
       width: 66px;
       height: 66px;
@@ -183,6 +187,7 @@
       box-shadow: none;
     }
 
+    /* Greeting */
     .sticker-circle {
       width: 112px;
       height: 112px;
@@ -195,6 +200,7 @@
       border: 3px solid #ffd1e1;
     }
 
+    /* Swipe Memories */
     .deck {
       position: relative;
       height: 350px;
@@ -226,6 +232,7 @@
       margin-top: 8px;
     }
 
+    /* 2-Page Letter */
     .letter-box {
       background: #fff8fa;
       border: 1.5px dashed #f5b5ca;
@@ -256,6 +263,7 @@
       text-align: center;
     }
 
+    /* 3x3 Puzzle */
     .puzzle-wrap {
       position: relative;
       width: 100%;
@@ -298,6 +306,7 @@
       font-weight: 600;
     }
 
+    /* Final */
     .avatar-ring {
       width: 124px;
       height: 124px;
@@ -339,13 +348,13 @@
     <section class="screen" id="expiredScreen">
       <div class="sticker-circle">🎂</div>
       <h2 class="script-title">Time's Up!</h2>
-      <p class="sub">This 30-day birthday surprise for Mim has ended. Best wishes always! 💖</p>
+      <p class="sub">This 30-day birthday surprise has ended. Wishing you endless love &amp; joy! 💖</p>
     </section>
 
     <!-- 1. 6-Digit Heart PIN Lock -->
     <section class="screen active" id="lockScreen">
       <div class="lock-badge">🔒</div>
-      <h1 class="script-title">Unlock Mim's Surprise</h1>
+      <h1 class="script-title">Unlock Your Surprise</h1>
       <p class="sub">Enter the secret code to begin</p>
       <div class="hearts" id="hearts">
         <span class="heart-slot">♥</span><span class="heart-slot">♥</span><span class="heart-slot">♥</span>
@@ -358,7 +367,7 @@
     <!-- 2. Gift Gate -->
     <section class="screen" id="giftScreen">
       <div class="sticker-circle">🎁</div>
-      <h2 class="script-title" style="font-size:32px;">Something special for Mim...</h2>
+      <h2 class="script-title" style="font-size:32px;">Something special is waiting...</h2>
       <p class="sub">Tap the button to open it ✨</p>
       <button class="pill-btn" onclick="goTo('greetingScreen')">Open It!</button>
     </section>
@@ -366,25 +375,25 @@
     <!-- 3. Happy Birthday Greeting -->
     <section class="screen" id="greetingScreen">
       <div class="sticker-circle">🎂</div>
-      <h2 class="script-title">Happy Birthday, Mim 🎀</h2>
-      <p class="sub">Our sweet little sister who always brings smiles &amp; fun 🌸</p>
+      <h2 class="script-title">Happy Birthday, Cutie ❤️</h2>
+      <p class="sub">You fill my life with pure happiness and sweetness everyday 🌸</p>
       <button class="pill-btn" onclick="goTo('memoriesScreen')">Let's explore →</button>
     </section>
 
     <!-- 4. Swipeable Sweet Memories -->
     <section class="screen" id="memoriesScreen">
-      <h2 class="script-title" style="font-size:34px;">Mim's Memories</h2>
+      <h2 class="script-title" style="font-size:34px;">Sweet Memories</h2>
       <p class="sub">Swipe the photo to see next ✨</p>
       <div class="deck" id="deck"></div>
-      <button class="pill-btn" onclick="goTo('mailIntroScreen')">Read Note for Mim →</button>
+      <button class="pill-btn" onclick="goTo('mailIntroScreen')">Read My Letter →</button>
     </section>
 
     <!-- 5. Mail Gate -->
     <section class="screen" id="mailIntroScreen">
       <div class="sticker-circle">💌</div>
-      <h2 class="script-title" style="font-size:34px;">Note for Mim! 🎀</h2>
-      <p class="sub">Tap to read your birthday wish</p>
-      <button class="pill-btn" onclick="goTo('letterScreen')">Open Note</button>
+      <h2 class="script-title" style="font-size:34px;">You've Got Mail! 🎀</h2>
+      <p class="sub">Tap to read your birthday letter</p>
+      <button class="pill-btn" onclick="goTo('letterScreen')">Open Letter</button>
     </section>
 
     <!-- 6. 2-Page Letter -->
@@ -392,10 +401,10 @@
       <div class="letter-box">
         <div class="letter-top">
           <span id="pageLabel">Page 1 of 2</span>
-          <span style="font-family:'Dancing Script',cursive; font-size:20px; color:#d6336c;">For Little Sis Mim</span>
+          <span style="font-family:'Dancing Script',cursive; font-size:20px; color:#d6336c;">For My Cutie</span>
         </div>
         <div class="letter-text" id="letterBody"></div>
-        <div class="letter-sign" id="letterSign" style="display:none;">Stay happy &amp; blessed, Mim.<br><span style="font-size:17px;">From your friend &amp; sibling</span></div>
+        <div class="letter-sign" id="letterSign" style="display:none;">I love you, Cutie.<br><span style="font-size:17px;">Always &amp; forever</span></div>
       </div>
       <div class="nav-row">
         <button class="pill-btn ghost" id="prevPageBtn" onclick="prevLetterPage()">← Back</button>
@@ -405,10 +414,10 @@
 
     <!-- 7. 3x3 Puzzle with 2s Memorize -->
     <section class="screen" id="puzzleScreen">
-      <h2 class="script-title" style="font-size:34px;">Fix Mim's Picture 🧩</h2>
+      <h2 class="script-title" style="font-size:34px;">Fix the Picture 🧩</h2>
       <p class="sub" id="puzzleHint">Memorize the Image! Shuffling in 2s...</p>
       <div class="puzzle-wrap">
-        <img class="preview-img" id="previewImg" src="photo.jpg" alt="Mim Birthday Cake" />
+        <img class="preview-img" id="previewImg" src="photo.jpg" alt="Birthday Cake" />
         <div class="grid-3x3" id="puzzleGrid"></div>
       </div>
       <div class="status-pill" id="puzzleStatus">Swaps: 0</div>
@@ -420,11 +429,11 @@
 
     <!-- 8. Final Card -->
     <section class="screen" id="finalScreen">
-      <img class="avatar-ring" src="photo.jpg" alt="Mim Birthday Memory" />
+      <img class="avatar-ring" src="photo.jpg" alt="Birthday Memory" />
       <div class="tag">ONCE AGAIN,</div>
-      <h2 class="script-title">Happy Birthday, Mim</h2>
+      <h2 class="script-title">Happy Birthday, Cutie</h2>
       <p class="sub">
-        Happy Birthday to our favorite little sister, Mim! May all your dreams come true and keep shining bright. 💕
+        I hope this little surprise made you smile as much as you make me smile every single day. I love you endlessly! 💕
       </p>
       <button class="pill-btn" onclick="reliveAll()">↻ Relive it</button>
     </section>
@@ -437,17 +446,17 @@
     const expireDate = new Date('2027-01-28T23:59:59');
 
     const memories = [
-      { img: 'photo.jpg', cap: 'Little Sis Mim' },
-      { img: 'photo.jpg', cap: 'Sweetest Friend' },
-      { img: 'photo.jpg', cap: 'Always Smiling' }
+      { img: 'photo.jpg', cap: 'Together' },
+      { img: 'photo.jpg', cap: 'Sweet Moments' },
+      { img: 'photo.jpg', cap: 'Always Yours' }
     ];
 
     const letterPages = [
-      `Happy Birthday, Mim! Having a friend like a little sister makes every day a little brighter.<br><br>
-       You bring so much laughter, warmth, and energy wherever you go.<br><br>
-       No matter how busy life gets, you will always have our support and good wishes.`,
-      `May this year bring you success, peace, good health, and endless fun.<br><br>
-       Keep smiling, Mim—you are truly special! 🎂✨`
+      `Today is a beautiful reminder of how lucky I am to have someone as amazing as you in my life.<br><br>
+       You bring so much happiness, warmth, and positivity just by being yourself.<br><br>
+       Over time, so many wonderful memories and little moments have found a special place in my heart. No matter where life takes us, I will always cherish those moments and be grateful for having you in my life.`,
+      `I hope your day is filled with love, laughter, happiness, and everything that makes you smile.<br><br>
+       Happy Birthday, Cutiepie. You are truly special to me. ❤️`
     ];
 
     let pin = '';
