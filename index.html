@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Mim! 🎀</title>
+  <title>Happy Birthday, Mim🐣! 🎀</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
@@ -25,7 +25,6 @@
       position: relative;
     }
 
-    /* Soft grid paper background */
     body::before {
       content: "";
       position: fixed;
@@ -38,20 +37,16 @@
       z-index: 0;
     }
 
-    /* Top bunting flags */
     .bunting {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       display: flex;
       justify-content: space-around;
       pointer-events: none;
       z-index: 2;
     }
     .bunting span {
-      width: 0;
-      height: 0;
+      width: 0; height: 0;
       border-left: 20px solid transparent;
       border-right: 20px solid transparent;
       border-top: 32px solid #f7b5c6;
@@ -60,13 +55,10 @@
     .bunting span:nth-child(3n) { border-top-color: #fbd4c4; }
     .bunting span:nth-child(4n) { border-top-color: #f49bb4; }
 
-    /* Bottom clouds */
     .clouds {
       position: fixed;
-      bottom: -20px;
-      left: -6%;
-      width: 112%;
-      height: 92px;
+      bottom: -20px; left: -6%;
+      width: 112%; height: 92px;
       background:
         radial-gradient(circle at 12% 72%, #fff2f6 50px, transparent 51px),
         radial-gradient(circle at 30% 78%, #ffe3ec 58px, transparent 59px),
@@ -118,224 +110,123 @@
       margin-top: 6px;
     }
 
-    /* PIN Lock (6 hearts) */
-    .lock-badge {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 12px;
-      border-radius: 22px;
-      background: #ffe3ec;
-      display: grid;
-      place-items: center;
-      font-size: 30px;
-      box-shadow: 0 8px 18px rgba(214, 51, 108, 0.12);
-    }
-    .hearts {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 16px 0 20px;
-      font-size: 22px;
-    }
-    .heart-slot {
-      color: #f3b6c8;
-      transition: transform 0.15s, color 0.15s;
-    }
-    .heart-slot.active {
-      color: #ff3b7f;
-      transform: scale(1.22);
-    }
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 270px;
-      margin: 0 auto;
-    }
-    .key {
-      height: 62px;
-      border-radius: 999px;
-      border: 1px solid #fae1ea;
-      background: #fff;
-      font-size: 22px;
-      font-weight: 600;
-      color: #d6336c;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(214, 51, 108, 0.08);
-      transition: transform 0.12s, background 0.15s;
-    }
-    .key:active { transform: scale(0.92); background: #ffe8f0; }
-
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 26px;
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ff4d8d, #e0316e);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 12px 24px rgba(224, 49, 110, 0.28);
-      margin-top: 18px;
-    }
-    .pill-btn.ghost {
-      background: #ffe6ef;
-      color: #c92a65;
-      box-shadow: none;
-    }
-
     .sticker-circle {
-      width: 118px;
-      height: 118px;
+      width: 118px; height: 118px;
       border-radius: 50%;
       background: #fff0f5;
       margin: 0 auto 14px;
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       font-size: 54px;
       border: 3px solid #ffd1e1;
       overflow: hidden;
     }
-    .sticker-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .sticker-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Countdown Boxes */
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0 10px;
+    }
+    .cd-box {
+      background: #fff3f7;
+      border: 1.5px dashed #f497b6;
+      border-radius: 16px;
+      padding: 12px 6px;
+    }
+    .cd-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: #d6336c;
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      font-size: 11px;
+      color: #8b5d73;
+      margin-top: 4px;
+      text-transform: uppercase;
     }
 
-    .deck {
-      position: relative;
-      height: 350px;
-      margin: 16px 0 12px;
-    }
-    .polaroid {
-      position: absolute;
-      inset: 0;
-      background: #fff;
+    /* PIN Lock */
+    .lock-badge {
+      width: 68px; height: 68px;
+      margin: 0 auto 12px;
       border-radius: 22px;
-      padding: 12px 12px 48px;
-      box-shadow: 0 16px 32px rgba(130, 50, 90, 0.16);
-      border: 1px solid #fce7f0;
-      touch-action: pan-y;
-      cursor: grab;
+      background: #ffe3ec;
+      display: grid; place-items: center;
+      font-size: 30px;
+    }
+    .hearts {
+      display: flex; justify-content: center; gap: 8px;
+      margin: 16px 0 20px; font-size: 22px;
+    }
+    .heart-slot { color: #f3b6c8; transition: transform 0.15s, color 0.15s; }
+    .heart-slot.active { color: #ff3b7f; transform: scale(1.22); }
+    .keypad {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; max-width: 270px; margin: 0 auto;
+    }
+    .key {
+      height: 62px; border-radius: 999px;
+      border: 1px solid #fae1ea; background: #fff;
+      font-size: 22px; font-weight: 600; color: #d6336c;
+      cursor: pointer; box-shadow: 0 6px 14px rgba(214, 51, 108, 0.08);
+    }
+    .key:active { transform: scale(0.92); background: #ffe8f0; }
+
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 26px; border: none; border-radius: 999px;
+      background: linear-gradient(90deg, #ff4d8d, #e0316e);
+      color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 12px 24px rgba(224, 49, 110, 0.28); margin-top: 18px;
+    }
+    .pill-btn.ghost { background: #ffe6ef; color: #c92a65; box-shadow: none; }
+
+    .deck { position: relative; height: 350px; margin: 16px 0 12px; }
+    .polaroid {
+      position: absolute; inset: 0; background: #fff; border-radius: 22px;
+      padding: 12px 12px 48px; box-shadow: 0 16px 32px rgba(130, 50, 90, 0.16);
+      border: 1px solid #fce7f0; touch-action: pan-y; cursor: grab;
       transition: transform 0.22s ease, opacity 0.22s ease;
     }
-    .polaroid img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 16px;
-      pointer-events: none;
-    }
-    .polaroid .cap {
-      font-family: 'Dancing Script', cursive;
-      font-size: 24px;
-      color: #a62c5c;
-      margin-top: 8px;
-    }
+    .polaroid img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; pointer-events: none; }
+    .polaroid .cap { font-family: 'Dancing Script', cursive; font-size: 24px; color: #a62c5c; margin-top: 8px; }
 
     .letter-box {
-      background: #fff8fa;
-      border: 1.5px dashed #f5b5ca;
-      border-radius: 24px;
-      padding: 20px 18px;
-      text-align: left;
-      margin-top: 12px;
+      background: #fff8fa; border: 1.5px dashed #f5b5ca;
+      border-radius: 24px; padding: 20px 18px; text-align: left; margin-top: 12px;
     }
-    .letter-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: #b06c8d;
-      margin-bottom: 10px;
-    }
-    .letter-text {
-      font-size: 14.5px;
-      line-height: 1.75;
-      color: #562c43;
-      min-height: 170px;
-    }
-    .letter-sign {
-      margin-top: 14px;
-      font-family: 'Dancing Script', cursive;
-      font-size: 26px;
-      color: #d6336c;
-      text-align: center;
-    }
+    .letter-top { display: flex; justify-content: space-between; font-size: 12px; color: #b06c8d; margin-bottom: 10px; }
+    .letter-text { font-size: 14.5px; line-height: 1.75; color: #562c43; min-height: 170px; }
+    .letter-sign { margin-top: 14px; font-family: 'Dancing Script', cursive; font-size: 26px; color: #d6336c; text-align: center; }
 
     .puzzle-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 2px dashed #f497b6;
-      margin: 14px 0 10px;
-      background: #ffeef4;
+      position: relative; width: 100%; aspect-ratio: 1 / 1;
+      border-radius: 22px; overflow: hidden; border: 2px dashed #f497b6;
+      margin: 14px 0 10px; background: #ffeef4;
     }
-    .preview-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .preview-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .grid-3x3 {
-      display: none;
-      width: 100%;
-      height: 100%;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 3px;
-      padding: 3px;
+      display: none; width: 100%; height: 100%;
+      grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      gap: 3px; padding: 3px;
     }
-    .tile {
-      background-size: 300% 300%;
-      border-radius: 10px;
-      cursor: pointer;
-      border: 2px solid transparent;
-    }
+    .tile { background-size: 300% 300%; border-radius: 10px; cursor: pointer; border: 2px solid transparent; }
     .tile.selected { border-color: #d6336c; transform: scale(0.95); }
-    .status-pill {
-      display: inline-block;
-      background: #ffe6ef;
-      color: #c92a65;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-    }
+    .status-pill { display: inline-block; background: #ffe6ef; color: #c92a65; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
 
     .avatar-ring {
-      width: 136px;
-      height: 136px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #ff75a8;
-      margin: 0 auto 14px;
-      display: block;
-      box-shadow: 0 12px 24px rgba(214, 51, 108, 0.22);
+      width: 136px; height: 136px; border-radius: 50%; object-fit: cover;
+      border: 4px solid #ff75a8; margin: 0 auto 14px; display: block;
     }
     .tag {
-      display: inline-block;
-      background: #ffe3ec;
-      color: #d6336c;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      display: inline-block; background: #ffe3ec; color: #d6336c;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 8px;
     }
-    .nav-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
     .nav-row .pill-btn { flex: 1; margin-top: 0; padding: 12px 14px; }
   </style>
 </head>
@@ -346,6 +237,20 @@
   <canvas id="confetti"></canvas>
 
   <main class="card">
+    <!-- Countdown Gate (PIN hidden until 09-01-2027 00:00:00) -->
+    <section class="screen active" id="countdownScreen">
+      <div class="sticker-circle"><img src="seal.png" alt="Birthday Seal" /></div>
+      <h1 class="script-title" style="font-size:34px;">Counting Down for Mim</h1>
+      <p class="sub">Opens on <b>09-01-2027 at 12:00 AM</b></p>
+      <div class="cd-grid">
+        <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Secs</div></div>
+      </div>
+      <p class="sub" style="font-size:12px;">Secret PIN is locked until birthday midnight ✨</p>
+    </section>
+
     <!-- Expired -->
     <section class="screen" id="expiredScreen">
       <div class="sticker-circle"><img src="seal.png" alt="Birthday Seal" /></div>
@@ -354,7 +259,7 @@
     </section>
 
     <!-- 1. 6-Digit Heart PIN Lock -->
-    <section class="screen active" id="lockScreen">
+    <section class="screen" id="lockScreen">
       <div class="lock-badge">🔒</div>
       <h1 class="script-title">Unlock Your Surprise</h1>
       <p class="sub">Enter the secret code to begin</p>
@@ -363,7 +268,6 @@
         <span class="heart-slot">♥</span><span class="heart-slot">♥</span><span class="heart-slot">♥</span>
       </div>
       <div class="keypad" id="keypad"></div>
-      <p class="sub" style="margin-top:14px; font-size:12px;">Default PIN: <b>123456</b></p>
     </section>
 
     <!-- 2. Gift Gate -->
@@ -374,7 +278,7 @@
       <button class="pill-btn" onclick="goTo('greetingScreen')">Open It!</button>
     </section>
 
-    <!-- 3. Happy Birthday Greeting (with Seal & Cake image) -->
+    <!-- 3. Greeting -->
     <section class="screen" id="greetingScreen">
       <div class="sticker-circle"><img src="seal.png" alt="Cute Seal on Cake" /></div>
       <h2 class="script-title">Happy Birthday, Mim ❤️</h2>
@@ -382,7 +286,7 @@
       <button class="pill-btn" onclick="goTo('memoriesScreen')">Let's explore →</button>
     </section>
 
-    <!-- 4. Swipeable Sweet Memories (with your 2 memory photos) -->
+    <!-- 4. Swipeable Memories -->
     <section class="screen" id="memoriesScreen">
       <h2 class="script-title" style="font-size:34px;">Sweet Memories</h2>
       <p class="sub">Swipe the photo to see next ✨</p>
@@ -414,7 +318,7 @@
       </div>
     </section>
 
-    <!-- 7. 3x3 Puzzle with 2s Memorize (with your Birthday Cake image) -->
+    <!-- 7. 3x3 Puzzle -->
     <section class="screen" id="puzzleScreen">
       <h2 class="script-title" style="font-size:34px;">Fix the Picture 🧩</h2>
       <p class="sub" id="puzzleHint">Memorize the Image! Shuffling in 2s...</p>
@@ -429,7 +333,7 @@
       </div>
     </section>
 
-    <!-- 8. Final Card (with your Cat with Pink Bow & Tulips image) -->
+    <!-- 8. Final Card -->
     <section class="screen" id="finalScreen">
       <img class="avatar-ring" src="cat.jpg" alt="Cute Cat with Flowers" />
       <div class="tag">ONCE AGAIN,</div>
@@ -445,7 +349,8 @@
 
   <script>
     const SECRET_PIN = '123456';
-    const expireDate = new Date('2027-01-28T23:59:59');
+    const unlockDate = new Date('2027-01-09T00:00:00');
+    const expireDate = new Date(unlockDate.getTime() + 30 * 24 * 60 * 60 * 1000 - 1000);
 
     const memories = [
       { img: 'mem2.jpg', cap: '78 Days Streak! 🔥' },
@@ -460,21 +365,47 @@
        Happy Birthday, Mim. You are truly special! ❤️`
     ];
 
-    let pin = '';
-    let pageIdx = 0;
-    let puzzleTimer = null;
-    let swaps = 0;
-    let selected = null;
+    let pin = '', pageIdx = 0, puzzleTimer = null, swaps = 0, selected = null;
     let order = [0,1,2,3,4,5,6,7,8];
+    let unlockedOnce = false;
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
 
     function goTo(id) {
       clearTimeout(puzzleTimer);
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
+      showScreen(id);
       if (id === 'giftScreen' || id === 'greetingScreen' || id === 'finalScreen') burstConfetti();
       if (id === 'memoriesScreen') renderDeck();
       if (id === 'letterScreen') { pageIdx = 0; renderLetter(); }
       if (id === 'puzzleScreen') startPuzzleFlow();
+    }
+
+    function syncGate() {
+      const now = new Date();
+      if (now < unlockDate) {
+        const diff = unlockDate - now;
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff / 3600000) % 24);
+        const m = Math.floor((diff / 60000) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+        showScreen('countdownScreen');
+        return;
+      }
+      if (now > expireDate) {
+        showScreen('expiredScreen');
+        return;
+      }
+      if (!unlockedOnce) {
+        unlockedOnce = true;
+        showScreen('lockScreen');
+      }
     }
 
     function buildKeypad() {
@@ -501,7 +432,7 @@
         } else {
           pin = '';
           updateHearts();
-          alert('Wrong code! Try 123456.');
+          alert('Wrong code! Try again.');
         }
       }
     }
@@ -530,8 +461,7 @@
         });
         el.addEventListener('pointerup', e => {
           if (!startX) return;
-          const dx = e.clientX - startX;
-          startX = 0;
+          const dx = e.clientX - startX; startX = 0;
           if (Math.abs(dx) > 80) {
             el.style.transform = `translateX(${dx > 0 ? 420 : -420}px) rotate(${dx > 0 ? 22 : -22}deg)`;
             el.style.opacity = '0';
@@ -559,8 +489,7 @@
 
     function startPuzzleFlow() {
       clearTimeout(puzzleTimer);
-      swaps = 0;
-      selected = null;
+      swaps = 0; selected = null;
       document.getElementById('previewImg').style.display = 'block';
       document.getElementById('puzzleGrid').style.display = 'none';
       document.getElementById('puzzleStatus').textContent = 'Swaps: 0';
@@ -580,21 +509,14 @@
       order.forEach((piece, slot) => {
         const tile = document.createElement('div');
         tile.className = 'tile';
-        const col = piece % 3;
-        const row = Math.floor(piece / 3);
         tile.style.backgroundImage = `url('cake.jpg')`;
-        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+        tile.style.backgroundPosition = `${(piece % 3) * 50}% ${Math.floor(piece / 3) * 50}%`;
         tile.onclick = () => {
-          if (selected === null) {
-            selected = slot;
-            tile.classList.add('selected');
-          } else if (selected === slot) {
-            selected = null;
-            tile.classList.remove('selected');
-          } else {
+          if (selected === null) { selected = slot; tile.classList.add('selected'); }
+          else if (selected === slot) { selected = null; tile.classList.remove('selected'); }
+          else {
             [order[selected], order[slot]] = [order[slot], order[selected]];
-            selected = null;
-            swaps++;
+            selected = null; swaps++;
             document.getElementById('puzzleStatus').textContent = `Swaps: ${swaps}`;
             renderPuzzle();
             if (order.every((v, idx) => v === idx)) {
@@ -611,44 +533,35 @@
     function reliveAll() {
       pin = '';
       updateHearts();
-      goTo('lockScreen');
+      unlockedOnce = false;
+      syncGate();
     }
 
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
     let pieces = [];
     function burstConfetti() {
-      canvas.width = innerWidth;
-      canvas.height = innerHeight;
+      canvas.width = innerWidth; canvas.height = innerHeight;
       const colors = ['#ff4d8d', '#ffd166', '#ff85b3', '#cdb4db', '#72efdd'];
       pieces = Array.from({ length: 95 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * -canvas.height * 0.35,
-        w: 6 + Math.random() * 6,
-        h: 8 + Math.random() * 8,
+        x: Math.random() * canvas.width, y: Math.random() * -canvas.height * 0.35,
+        w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
         c: colors[Math.floor(Math.random() * colors.length)],
-        vy: 2.5 + Math.random() * 4,
-        vx: (Math.random() - 0.5) * 3
+        vy: 2.5 + Math.random() * 4, vx: (Math.random() - 0.5) * 3
       }));
       requestAnimationFrame(drawConfetti);
     }
     function drawConfetti() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      pieces.forEach(p => {
-        p.y += p.vy; p.x += p.vx;
-        ctx.fillStyle = p.c;
-        ctx.fillRect(p.x, p.y, p.w, p.h);
-      });
+      pieces.forEach(p => { p.y += p.vy; p.x += p.vx; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.w, p.h); });
       pieces = pieces.filter(p => p.y < canvas.height);
       if (pieces.length) requestAnimationFrame(drawConfetti);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      if (new Date() > expireDate) {
-        goTo('expiredScreen');
-        return;
-      }
       buildKeypad();
+      syncGate();
+      setInterval(syncGate, 1000);
     });
   </script>
 </body>
